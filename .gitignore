@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+package.json
+bun.lock
+
+# Runtime/Cache
+.opencode/
+memory.jsonl
+
+# Sensitive config (contains API keys)
+opencode.json
+
+# Backups
+*.backup
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Template repo (nested)
+opencode-template-repo/
