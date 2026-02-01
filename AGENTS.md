@@ -12,6 +12,44 @@
 
 - Context7 MCP: context7 provides up-to-date library documentation. Always call `resolve-library-id` first to get the library ID (e.g., "/prisma/prisma"), then call `query-docs` with that ID. Be specific in queries—"How to set up JWT auth in Express" not just "auth". Do not call more than 3 times per question; use best result if not found after 3 attempts.
 
+- Blender MCP: Kontrol Blender 3D langsung dari OpenCode via MCP. Source: https://github.com/ahujasid/blender-mcp
+  
+  **Cara Setup/Koneksi:**
+  1. Install addon di Blender: Download `addon.py` dari repo, buka Blender > Edit > Preferences > Add-ons > Install > pilih file `addon.py` > enable addon "Blender MCP"
+  2. Di Blender, buka panel sidebar (tekan N) > tab "BlenderMCP" > klik "Start Server"
+  3. Tambahkan MCP config di OpenCode (`~/.config/opencode/mcp.json`):
+     ```json
+     {
+       "mcpServers": {
+         "blender": {
+           "command": "uvx",
+           "args": ["blender-mcp"]
+         }
+       }
+     }
+     ```
+  4. Restart OpenCode, koneksi otomatis terhubung
+  
+  **Tools yang tersedia:**
+  - `blender_get_scene_info` - Info scene (objects, materials, dll)
+  - `blender_get_object_info` - Detail objek spesifik
+  - `blender_get_viewport_screenshot` - Screenshot viewport
+  - `blender_execute_blender_code` - Eksekusi Python code di Blender
+  - `blender_search_polyhaven_assets` - Cari asset dari Polyhaven (HDRI, texture, model)
+  - `blender_download_polyhaven_asset` - Download & import asset Polyhaven
+  - `blender_set_texture` - Apply texture ke objek
+  - `blender_search_sketchfab_models` - Cari model dari Sketchfab
+  - `blender_download_sketchfab_model` - Download & import model Sketchfab
+  - `blender_generate_hyper3d_model_via_text` - Generate 3D model dari text prompt (AI)
+  - `blender_generate_hyper3d_model_via_images` - Generate 3D model dari gambar (AI)
+  
+  **Best practices:**
+  - Selalu `get_scene_info` dulu untuk cek status koneksi dan scene saat ini
+  - Pecah code Python jadi chunk kecil, jangan satu blok besar
+  - Gunakan `get_viewport_screenshot` untuk preview hasil
+  - Untuk model kompleks, buat step-by-step (body dulu, lalu detail)
+  - Material harus dibuat sebelum di-assign ke objek
+
 - Verify & Iterate: After any implementation, setup, or code change, always verify it works by running the app, tests, or build. If it fails, errors, or exits unexpectedly, debug and fix immediately—do not move on until it works. Test behavior, not implementation. When fixing bugs, reproduce first, then fix, then verify the fix.
 
 # Web Interface Guidelines
